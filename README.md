@@ -26,7 +26,7 @@ Fabric 1.21.1 服务端模组，基于 [Campfire Keeps Food](https://github.com/
 | 3 | 放久变碳 | 熟了之后按下面的随机/定时规则变碳，槽位清空并弹出物品 |
 | 3b | 灵魂营火 | 同样变碳，但弹出的是**骨粉** |
 
-### 变碳时机（2.1.2 的核心）
+### 变碳时机
 
 `charcoalRandom = true`（默认）：**递增危险率**
 
@@ -109,7 +109,7 @@ charcoalRandom = true
 - 配置键变更两次：`charcoalAfterSeconds`（2.0.x）→ `charcoalMultiplier`（2.1.0）→ `charcoalRampSeconds` + `charcoalRandom`（2.1.1/2.1.2）。旧键会打一条 unknown option 警告并被忽略，需要手动改成新键。
 - 旧存档里升级前就摆在营火上的熟食不会变碳，取下重放一次即可。
 
-## 已实测（Fabric 1.21.1 + Lithium，Fabric + Lithium 0.15.1 / MC 1.21.1）
+## 已实测（Fabric 1.21.1 + Lithium 0.15.1 / MC 1.21.1）
 
 ```
 默认（random=true, ramp=36）6 个样本：120, 80, 140, 160, 140, 180 tick  ← 各不相同
