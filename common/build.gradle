@@ -1,0 +1,26 @@
+plugins {
+    id 'multiloader-common'
+}
+
+// This fork only builds the Fabric jar. The common sources are compiled by the fabric module
+// (with Loom's remapped Minecraft on the classpath), so this module is a source/resource carrier
+// and is never compiled on its own.
+dependencies {
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+}
+
+configurations {
+    commonJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    commonResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    commonJava sourceSets.main.java.sourceDirectories.singleFile
+    commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}

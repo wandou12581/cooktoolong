@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "烤太久（Cooking Too Long）",
+  "description": "Cooked food stays on the campfire until a player takes it with an empty hand. Food left on a lit campfire for too long turns into charcoal and pops off as a dropped item. Only needed on the server.",
+  "icon": "assets/cooktoolong/icon.png",
+  "license": "${mod_license}",
+  "environment": "*",
+  "mixins": [
+    "${mod_id}.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "${fabric_loader_version_range}",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=21"
+  }
+}

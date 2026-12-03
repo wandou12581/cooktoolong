@@ -1,0 +1,7 @@
+plugins {
+    id 'fabric-loom' version '1.15.5' apply false
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
