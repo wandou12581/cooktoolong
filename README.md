@@ -49,7 +49,7 @@ Fabric 1.21.1 服务端模组，基于 [Campfire Keeps Food](https://github.com/
 
 `charcoalRandom = true`（默认）时，第 n 秒变炭的概率服从递增危险率（R = `charcoalRampSeconds`，默认 36）：
 
-$$P_n = \left(2.77\% \times n\right) \prod_{k=1}^{n-1}\left(1 - 2.77\% \times k\right)$$
+$$P_n = \left(0.0277 \times n\right) \prod_{k=1}^{n-1}\left(1 - 0.0277 \times k\right)$$
 
 也就是「第 n 秒的危险率 2.77%·n」乘上「前 n−1 秒都没变」的生存概率。0–15 秒的数值：
 
