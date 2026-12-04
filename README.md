@@ -3,10 +3,8 @@
 Fabric 1.21.1 服务端模组，基于 [Campfire Keeps Food](https://github.com/emberbocor/campfirekeepsfood)（MIT，Copyright (c) 2026 Ember Bocor）1.1.0 的分支。
 
 - modid：`cooktoolong`　包名：`com.cooktoolong`
-- jar：`cooktoolong-fabric-1.21-1.21.1-2.2.5.jar`，**52.9 KB**
 - 依赖：**Fabric API**（服务端装即可，客户端原版可进）
 - 配置：`config/cooktoolong/config.toml`
-- 旧版本：`dist/old/` 保留 2.0.1 / 2.1.0 / 2.1.1 / 2.1.2 / 2.1.3 / 2.2.0 / 2.2.1 / 2.2.2 / 2.2.4
 
 ## 示例
 
@@ -48,26 +46,12 @@ Fabric 1.21.1 服务端模组，基于 [Campfire Keeps Food](https://github.com/
 
 ## 成就
 
-四个成就挂在原版「农牧业」下，**成树状**（`没熟` 是父节点，其余三个挂在它下面）：
-
-```
-农牧业
-└── 没熟
-    ├── 心急吃不了热豆腐
-    ├── 熟透了
-    └── 无情铁手
-```
-
 | 成就 | 条件 | 图标 |
 |---|---|---|
 | 没熟 | 普通营火上的熟食第一次变成木炭（父节点） | 木炭 |
 | 心急吃不了热豆腐 | 用打火石或火焰弹把食物碳化 | 营火 |
 | 熟透了 | 灵魂营火第一次产出骨粉 | 灵魂营火 |
 | 无情铁手 | 带**抗火药水效果**或**火焰保护附魔**时空手取走熟食 | 烈焰粉 |
-
-- 前两个与「心急」都记给**该营火最后一次交互**的玩家（取食、加速、点火都算）；该玩家不在线则跳过。
-- 「心急」需要“加速之后确实变成了炭”，只是点一下没变不算。
-- 「无情铁手」只认抗火药水效果或火焰保护附魔，其他保护类附魔/创造模式不算。
 
 ## 黑名单（数组 + 通配符 + 排除）
 
@@ -145,12 +129,6 @@ takeBlacklist = []
 
 - 启动时若发现旧的 `config/cooktoolong-server.toml` 且新文件不存在，会**自动复制**到 `config/cooktoolong/config.toml`，旧文件保留不动。
 - 旧配置里的逗号串黑名单 `takeBlacklist = a, b` **不再兼容**，会被判为非法并告警忽略（等于空黑名单），需要手动改成数组格式。
-
-## 安装
-
-1. 服务器 `mods/` 放两个 jar：`cooktoolong-....jar` + **Fabric API**（`fabric-api-0.116.18+1.21.1.jar` 或更新）。
-2. 客户端不用装，原版客户端可直接进服。
-3. Fabric Loader ≥ 0.15.11，Minecraft 1.21 / 1.21.1，Java 21。
 
 ## 构建
 
