@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CampfireBlockEntityAccessor",
-    "CampfireBlockEntityMixin",
-    "CampfireBlockMixin"
+    "CampfireBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

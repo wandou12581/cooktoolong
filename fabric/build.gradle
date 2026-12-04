@@ -13,6 +13,7 @@ dependencies {
     // so this fork maps with official Mojang names only.
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
 loom {

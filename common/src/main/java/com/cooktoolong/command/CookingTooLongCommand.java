@@ -27,8 +27,10 @@ public final class CookingTooLongCommand {
     private static int reload(CommandContext<CommandSourceStack> context) {
         ServerConfig.load();
         ServerConfig.Settings settings = ServerConfig.settings();
-        String summary = String.format("charcoalRandom=%s, charcoalRampSeconds=%d, cookInStages=%s, maxStages=%d",
-                settings.charcoalRandom(), settings.charcoalRampSeconds(), settings.cookInStages(), settings.maxStages());
+        String summary = String.format(
+                "charcoalRandom=%s, charcoalRampSeconds=%d, cookInStages=%s, maxStages=%d, takeBlacklist=%d 条",
+                settings.charcoalRandom(), settings.charcoalRampSeconds(), settings.cookInStages(), settings.maxStages(),
+                settings.takeBlacklist().size());
 
         context.getSource().sendSuccess(() -> Component.literal("[Cooking Too Long] 配置已重载: " + summary), false);
         CookingTooLong.LOGGER.info("Config reloaded: {}", summary);

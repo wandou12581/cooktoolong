@@ -1,0 +1,14 @@
+{
+  "parent": "cooktoolong:burned",
+  "display": {
+    "icon": { "id": "minecraft:blaze_powder" },
+    "title": "无情铁手",
+    "description": "在有防火保护的情况下空手取走熟食",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": { "trigger": "cooktoolong:bare_hand_take" }
+  }
+}

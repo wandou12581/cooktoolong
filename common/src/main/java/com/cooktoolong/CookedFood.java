@@ -2,11 +2,14 @@ package com.cooktoolong;
 
 import java.util.Arrays;
 import java.util.Optional;
+import java.util.UUID;
 
+import com.cooktoolong.advancement.CookingTooLongTriggers;
 import com.cooktoolong.config.ServerConfig;
 import com.cooktoolong.mixin.CampfireBlockEntityAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
@@ -44,6 +47,22 @@ public final class CookedFood {
         return ServerConfig.settings().cookInStages() || recipe(level, result).isEmpty();
     }
 
+    /** True when the given {@code cookingTime} value means "finished waiting on the campfire". */
+    public static boolean isFinished(int cookingTime) {
+        return cookingTime == COOKED;
+    }
+
+    /** Number of non-empty slots whose result is finished (waiting to be taken or to turn). */
+    public static int countFinished(int[] cookingTime, NonNullList<ItemStack> items) {
+        int count = 0;
+        for (int slot = 0; slot < items.size(); slot++) {
+            if (!items.get(slot).isEmpty() && cookingTime[slot] == COOKED) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     /** Keeps a finished result in its slot: cooks it as the next stage, or marks it cooked. */
     public static void keep(Level level, CampfireBlockEntity blockEntity, int slot, ItemStack result) {
         ServerConfig.Settings settings = ServerConfig.settings();
@@ -56,6 +75,7 @@ public final class CookedFood {
         ((CampfireBlockEntityAccessor) blockEntity).cooktoolong$getCookingProgress()[slot] = 0;
         cookingTime(blockEntity)[slot] = nextStage.map(recipe -> recipe.value().getCookingTime()).orElse(COOKED);
         charcoalTimers(blockEntity)[slot] = 0;
+        ((CampfireState) blockEntity).cooktoolong$getBoostedSlots()[slot] = false;
         // Roll once when the result becomes final; the tick count is persisted, so reloads do not reroll.
         charcoalDurations(blockEntity)[slot] = nextStage.isEmpty() ? charcoalTicks(level, settings) : 0;
     }
@@ -91,8 +111,10 @@ public final class CookedFood {
             if (++timers[slot] < durations[slot]) {
                 continue;
             }
+            awardAdvancements(level, state, blockEntity, slot);
             timers[slot] = 0;
             durations[slot] = 0;
+            ((CampfireState) blockEntity).cooktoolong$getBoostedSlots()[slot] = false;
             items.set(slot, ItemStack.EMPTY);
             cookingTime[slot] = 0;
             cookingProgress[slot] = 0;
@@ -144,6 +166,7 @@ public final class CookedFood {
         stages[bestSlot] = 0;
         timers[bestSlot] = 0;
         durations[bestSlot] = 0;
+        ((CampfireState) blockEntity).cooktoolong$getBoostedSlots()[bestSlot] = false;
 
         Containers.dropItemStack(level, pos.getX(), pos.getY() + 1.0, pos.getZ(), taken);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
@@ -201,6 +224,25 @@ public final class CookedFood {
         return settings.charcoalRandom()
                 ? CharcoalRandom.sample(level.getRandom(), ramp)
                 : ramp * 20;
+    }
+
+    private static void awardAdvancements(Level level, BlockState state, CampfireBlockEntity blockEntity, int slot) {
+        UUID actor = ((CampfireState) blockEntity).cooktoolong$getLastInteractor();
+        if (actor == null || level.getServer() == null) {
+            return;
+        }
+        ServerPlayer player = level.getServer().getPlayerList().getPlayer(actor);
+        if (player == null) {
+            return;
+        }
+        if (state.is(Blocks.SOUL_CAMPFIRE)) {
+            CookingTooLongTriggers.SOUL_BONE_MEAL.fire(player);
+        } else {
+            CookingTooLongTriggers.BURNED.fire(player);
+            if (((CampfireState) blockEntity).cooktoolong$getBoostedSlots()[slot]) {
+                CookingTooLongTriggers.HASTE_BURN.fire(player);
+            }
+        }
     }
 
     private static ItemStack dropFor(BlockState state) {

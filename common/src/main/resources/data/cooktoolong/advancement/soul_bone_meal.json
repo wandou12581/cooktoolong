@@ -1,0 +1,14 @@
+{
+  "parent": "cooktoolong:burned",
+  "display": {
+    "icon": { "id": "minecraft:soul_campfire" },
+    "title": "熟透了",
+    "description": "让灵魂营火第一次产出骨粉",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": { "trigger": "cooktoolong:soul_bone_meal" }
+  }
+}

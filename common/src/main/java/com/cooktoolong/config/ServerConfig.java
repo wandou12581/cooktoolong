@@ -1,11 +1,12 @@
 package com.cooktoolong.config;
 
 import java.nio.file.Path;
+import java.util.List;
 
 import com.cooktoolong.platform.Services;
 
 public final class ServerConfig {
-    static final Settings DEFAULTS = new Settings(false, 8, 36, true);
+    static final Settings DEFAULTS = new Settings(false, 8, 36, true, List.of());
 
     private static volatile Settings settings = DEFAULTS;
 
@@ -13,8 +14,8 @@ public final class ServerConfig {
     }
 
     public static void load() {
-        Path file = Services.PLATFORM.getConfigDirectory().resolve(ServerConfigFile.FILE_NAME);
-        settings = new ServerConfigReader(file).read(ServerConfigFile.load(file));
+        ServerConfigFile.Loaded loaded = ServerConfigFile.load(Services.PLATFORM.getConfigDirectory());
+        settings = new ServerConfigReader(loaded.file()).read(loaded.values());
     }
 
     public static Settings settings() {
@@ -27,7 +28,13 @@ public final class ServerConfig {
      *                            0 disables the conversion.
      * @param charcoalRandom      true rolls the ramp hazard; false always waits exactly
      *                            {@code charcoalRampSeconds} seconds.
+     * @param takeBlacklist       item id patterns (glob, {@code *} / {@code ?}, {@code !} for exceptions) that may
+     *                            never take food.
      */
-    public record Settings(boolean cookInStages, int maxStages, int charcoalRampSeconds, boolean charcoalRandom) {
+    public record Settings(boolean cookInStages, int maxStages, int charcoalRampSeconds, boolean charcoalRandom,
+            List<String> takeBlacklist) {
+        public Settings {
+            takeBlacklist = List.copyOf(takeBlacklist);
+        }
     }
 }

@@ -1,0 +1,14 @@
+{
+  "parent": "cooktoolong:burned",
+  "display": {
+    "icon": { "id": "minecraft:campfire" },
+    "title": "心急吃不了热豆腐",
+    "description": "用打火石或火焰弹把食物碳化",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": { "trigger": "cooktoolong:haste_burn" }
+  }
+}

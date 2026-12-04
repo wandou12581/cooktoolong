@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": { "id": "minecraft:charcoal" },
+    "title": "没熟",
+    "description": "让营火上的熟食变成木炭",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": { "trigger": "cooktoolong:burned" }
+  }
+}

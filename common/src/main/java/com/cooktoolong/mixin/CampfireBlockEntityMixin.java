@@ -9,6 +9,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
+import java.util.UUID;
+
+import com.cooktoolong.CampfireState;
 import com.cooktoolong.CharcoalTimers;
 import com.cooktoolong.CookedFood;
 import com.cooktoolong.CookingStages;
@@ -23,7 +26,7 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 @Mixin(CampfireBlockEntity.class)
-abstract class CampfireBlockEntityMixin implements CookingStages, CharcoalTimers {
+abstract class CampfireBlockEntityMixin implements CookingStages, CharcoalTimers, CampfireState {
     @Unique
     private final int[] cooktoolong$cookingStages = new int[4];
 
@@ -46,6 +49,27 @@ abstract class CampfireBlockEntityMixin implements CookingStages, CharcoalTimers
     @Override
     public int[] cooktoolong$getCharcoalDurations() {
         return cooktoolong$charcoalDurations;
+    }
+
+    @Unique
+    private UUID cooktoolong$lastInteractor;
+
+    @Unique
+    private final boolean[] cooktoolong$boostedSlots = new boolean[4];
+
+    @Override
+    public UUID cooktoolong$getLastInteractor() {
+        return cooktoolong$lastInteractor;
+    }
+
+    @Override
+    public void cooktoolong$setLastInteractor(UUID player) {
+        cooktoolong$lastInteractor = player;
+    }
+
+    @Override
+    public boolean[] cooktoolong$getBoostedSlots() {
+        return cooktoolong$boostedSlots;
     }
 
     @ModifyArg(method = "cookTick", index = 4, at = @At(value = "INVOKE",
